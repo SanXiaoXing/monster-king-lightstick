@@ -73,6 +73,9 @@ class AudioRepository {
         autoGain: false,
         echoCancel: false,
         noiseSuppress: false,
+        // 默认 pause 模式会让插件在录音时申请独占焦点（AUDIOFOCUS_GAIN），
+        // 导致"打开音乐就不能监听"。none 模式下录音持续，音乐照常播放。
+        audioInterruption: AudioInterruptionMode.none,
       ));
       _sub = pcm.listen(
         (bytes) async {
