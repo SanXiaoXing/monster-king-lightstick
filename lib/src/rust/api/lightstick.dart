@@ -7,60 +7,40 @@ import '../frb_generated.dart';
 import '../lightstick/effect.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `fmt`
 
-            // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `fmt`
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MusicRhythm>>
+abstract class MusicRhythm implements RustOpaqueInterface {
+  static Future<MusicRhythm> create() =>
+      RustLib.instance.api.crateApiLightstickMusicRhythmCreate();
 
+  /// 由音量（0..1）推进一步，返回应下发的颜色与亮度。
+  Future<LightOutput> next({required double volume});
 
-            
+  /// 单色律动的固定颜色（RGB 3 字节）。
+  Future<void> setBaseColor({required List<int> rgb});
 
-            
-                // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MusicRhythm>>
-                abstract class MusicRhythm implements RustOpaqueInterface {
-                    static Future<MusicRhythm>  create()=>RustLib.instance.api.crateApiLightstickMusicRhythmCreate();
+  Future<void> setMode({required RhythmMode mode});
 
-
-/// 由音量（0..1）推进一步，返回应下发的颜色与亮度。
- Future<LightOutput>  next({required double volume });
-
-
-/// 单色律动的固定颜色（RGB 3 字节）。
- Future<void>  setBaseColor({required List<int> rgb });
-
-
- Future<void>  setMode({required RhythmMode mode });
-
-
-/// 灵敏度 0..1（亮度 = 音量 × 灵敏度）。
- Future<void>  setSensitivity({required double v });
-
-
-
-                    
-                }
-                
+  /// 灵敏度 0..1（亮度 = 音量 × 灵敏度）。
+  Future<void> setSensitivity({required double v});
+}
 
 /// 一帧律动输出：RGB 颜色（3 字节）+ 亮度（0..1，随音量变化）。
-class LightOutput  {
-                final Uint8List rgb;
-final double brightness;
+class LightOutput {
+  final Uint8List rgb;
+  final double brightness;
 
-                const LightOutput({required this.rgb ,required this.brightness ,});
+  const LightOutput({required this.rgb, required this.brightness});
 
-                
-                
+  @override
+  int get hashCode => rgb.hashCode ^ brightness.hashCode;
 
-                
-        @override
-        int get hashCode => rgb.hashCode^brightness.hashCode;
-        
-
-                
-        @override
-        bool operator ==(Object other) =>
-            identical(this, other) ||
-            other is LightOutput &&
-                runtimeType == other.runtimeType
-                && rgb == other.rgb&& brightness == other.brightness;
-        
-            }
-            
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LightOutput &&
+          runtimeType == other.runtimeType &&
+          rgb == other.rgb &&
+          brightness == other.brightness;
+}

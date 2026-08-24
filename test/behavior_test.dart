@@ -153,7 +153,7 @@ void main() {
     // 关于分组：品牌名 + 版本，点击进入关于页
     await tester.scrollUntilVisible(find.text('宝宝剑'), 200);
     expect(find.text('宝宝剑'), findsOneWidget);
-    expect(find.text('v1.0.0'), findsOneWidget);
+    expect(find.text('v1.1.0'), findsOneWidget);
     await tester.tap(find.text('宝宝剑'));
     await tester.pumpAndSettle();
     expect(find.byType(AboutPage), findsOneWidget);

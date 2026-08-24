@@ -10,7 +10,7 @@ class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
 
   static const appName = '宝宝剑';
-  static const appVersion = 'v1.0.0';
+  static const appVersion = 'v1.1.0';
 
   /// 项目 GitHub 仓库地址。
   static const githubUrl = 'https://github.com/SanXiaoXing/monster-king-lightstick';

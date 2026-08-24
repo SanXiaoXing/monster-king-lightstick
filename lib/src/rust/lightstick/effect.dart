@@ -6,22 +6,17 @@
 import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-
-            
-
-            
-
-            /// 律动模式。
+/// 律动模式。
 enum RhythmMode {
-                    /// 单色律动：固定 base 色。
-single,
-/// 七彩律动：15 色板循环。
-rainbow,
-/// 强烈：七彩 + 亮度增益。
-strong,
-/// 柔和：七彩 + 亮度压缩。
-soft,
-                    ;
-                    
-                }
-            
+  /// 单色律动：固定 base 色。
+  single,
+
+  /// 七彩律动：15 色板循环。
+  rainbow,
+
+  /// 强烈：七彩 + 亮度增益。
+  strong,
+
+  /// 柔和：七彩 + 亮度压缩。
+  soft,
+}

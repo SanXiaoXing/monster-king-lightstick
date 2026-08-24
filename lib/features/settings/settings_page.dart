@@ -7,6 +7,7 @@ import '../../shared/widgets/app_top_bar.dart';
 import '../../shared/widgets/card_decoration.dart';
 import '../../shared/widgets/sliding_segment.dart';
 import '../about/about_page.dart';
+import '../about/changelog_page.dart';
 import '../about/tips_page.dart';
 import '../device/presentation/device_view_model.dart';
 
@@ -16,7 +17,7 @@ import '../device/presentation/device_view_model.dart';
 /// 1. 显示模式（主题选择器，3 选 1 + 滑动胶囊物理反馈）
 /// 2. 已连接设备（当前连接状态，单行展示，不提供「清除」子入口）
 /// 3. 温馨提示（点击跳 [TipsPage]）
-/// 4. 关于（品牌 + 版本信息，点击跳 [AboutPage]）
+/// 4. 关于（品牌 + 版本信息，点击跳 [AboutPage]；更新日志点击跳 [ChangelogPage]）
 ///
 /// 主题选择器与音乐律动选择器共用共享组件 [SlidingSegment]
 /// （同一份临界阻尼弹簧：mass 1 / stiffness 246 / damping 31.4，
@@ -40,6 +41,10 @@ class _SettingsPageState extends State<SettingsPage> {
 
   void _openAbout() {
     Navigator.of(context).push(AppRouter.page(const AboutPage()));
+  }
+
+  void _openChangelog() {
+    Navigator.of(context).push(AppRouter.page(const ChangelogPage()));
   }
 
   @override
@@ -128,7 +133,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 ]),
                 const SizedBox(height: Spacing.gap16),
 
-                // 4. 关于：品牌 + 版本信息，点击进入关于页
+                // 4. 关于：品牌 + 版本信息，点击进入关于页；更新日志进入变更记录
                 const _SectionLabel('关于'),
                 _GroupCard(children: [
                   _NavTile(
@@ -138,6 +143,15 @@ class _SettingsPageState extends State<SettingsPage> {
                     subtitle: AboutPage.appVersion,
                     chevron: true,
                     onTap: _openAbout,
+                  ),
+                  Divider(height: 1, indent: 56, endIndent: 14),
+                  _NavTile(
+                    icon: Icons.history_rounded,
+                    iconColor: scheme.primary,
+                    title: '更新日志',
+                    subtitle: '查看版本变更记录',
+                    chevron: true,
+                    onTap: _openChangelog,
                   ),
                 ]),
               ]),
