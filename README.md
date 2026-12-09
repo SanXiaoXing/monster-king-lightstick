@@ -184,6 +184,10 @@ flutter run
 
 ---
 
+### Python 桌面调试
+
+在 Windows 上双击 [launch.pyw](tools/python-lightstick/launch.pyw) 打开宝宝剑 0x40 调试窗口。蓝牙依赖和操作步骤见 [Python 调试工具](tools/python-lightstick/README.md)。
+
 ## 🏗 技术架构
 
 项目采用：

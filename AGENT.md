@@ -19,6 +19,7 @@ WanShou/
 ├── glowstick-app-main/   # Kotlin 参考实现（只读，勿改）
 ├── docs/                 # protocol / architecture / reverse-engineering
 ├── scripts/              # 构建/辅助脚本
+├── tools/python-lightstick/ # 独立 Python BLE 调试工具
 └── AGENT.md / README.md
 ```
 
@@ -42,6 +43,7 @@ WanShou/
 | 协议封包/解析 | `rust/src/protocol/` | 门面 → `wan_protocol` crate |
 | 荧光棒领域逻辑 | `rust/src/lightstick/` | controller / device / effect |
 | 音频分析 | `rust/src/audio/` | analyzer / spectrum |
+| 桌面 BLE 协议调试 | `tools/python-lightstick/` | 独立界面、BLE 收发与实验组帧 |
 | Flutter ↔ Rust 边界 | `rust/src/api/` | **唯一 FRB 入口，只做签名转换** |
 
 ### 调用链示例（连接荧光棒）
